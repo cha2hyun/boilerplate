@@ -1,6 +1,5 @@
-import { flexRender, type Table as TableModel } from '@tanstack/react-table'
+import { flexRender } from '@tanstack/react-table'
 import { FolderKanban, RefreshCw, Search, TriangleAlert } from 'lucide-react'
-import type { Project } from '@/entities/project'
 import { useTranslation } from '@/shared/lib/i18n'
 import { Button } from '@/shared/ui/button'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/shared/ui/empty'
@@ -8,8 +7,10 @@ import { Skeleton } from '@/shared/ui/skeleton'
 import { HStack, VStack } from '@/shared/ui/stack'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 
+import type { ProjectTableModel } from '../model/table-features'
+
 interface ProjectTableViewportProps {
-  table: TableModel<Project>
+  table: ProjectTableModel
   compact: boolean
   showLoading: boolean
   showError: boolean

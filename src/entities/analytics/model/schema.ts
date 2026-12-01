@@ -20,7 +20,7 @@ export const analyticsSchema = z.object({
       }),
     )
     .refine((days) => new Set(days.map((day) => day.date)).size === days.length, {
-      message: 'Revenue must contain at most one entry per calendar date.',
+      error: 'Revenue must contain at most one entry per calendar date.',
     })
     .transform((days) => days.toSorted((left, right) => left.date.localeCompare(right.date))),
   activity: z.array(

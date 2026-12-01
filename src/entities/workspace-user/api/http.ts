@@ -15,7 +15,7 @@ function memberPath(id: string) {
   return `${collection}/${encodeURIComponent(id)}`
 }
 const matchingUser = (id: string) =>
-  workspaceUserSchema.refine((user) => user.id === id, { message: 'Unexpected workspace user ID.' })
+  workspaceUserSchema.refine((user) => user.id === id, { error: 'Unexpected workspace user ID.' })
 
 export const httpWorkspaceUserAdapter: WorkspaceUserAdapter = {
   list: (signal) => apiClient(collection, workspaceUsersSchema, { signal }),
@@ -26,7 +26,7 @@ export const httpWorkspaceUserAdapter: WorkspaceUserAdapter = {
     const body = workspaceUserInviteSchema.parse(input)
     const invited = workspaceUserSchema.refine(
       (user) => user.status === 'invited' && user.email === body.email && user.role === body.role,
-      { message: 'Unexpected invitation result.' },
+      { error: 'Unexpected invitation result.' },
     )
     return apiClient(collection, invited, { method: 'POST', body, signal })
   },

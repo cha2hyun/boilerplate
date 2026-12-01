@@ -19,7 +19,7 @@ function orderPath(id: string) {
 }
 function matchingOrder(id: string) {
   return orderSchema.refine((order) => order.id === id, {
-    message: 'The order ID must match the requested record.',
+    error: 'The order ID must match the requested record.',
   })
 }
 
@@ -36,7 +36,7 @@ export const httpOrderAdapter: OrderAdapter = {
           page.pageSize === validated.pageSize &&
           page.page ===
             Math.min(validated.page, Math.max(1, Math.ceil(page.total / validated.pageSize))),
-        { message: 'The response must match the requested page size and effective page.' },
+        { error: 'The response must match the requested page size and effective page.' },
       ),
       { signal },
     )
@@ -60,7 +60,7 @@ export const httpOrderAdapter: OrderAdapter = {
       matchingOrder(id).refine(
         (order) => order.revision !== undefined && order.revision > revision,
         {
-          message: 'The conditional update must return a newer revision.',
+          error: 'The conditional update must return a newer revision.',
         },
       ),
       {

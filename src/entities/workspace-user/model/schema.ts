@@ -37,7 +37,7 @@ export const workspaceUsersSchema = z
     (users) =>
       new Set(users.map(({ id }) => id)).size === users.length &&
       new Set(users.map(({ email }) => email)).size === users.length,
-    { message: 'Workspace user IDs and normalized email addresses must be unique.' },
+    { error: 'Workspace user IDs and normalized email addresses must be unique.' },
   )
 export type WorkspaceRole = (typeof workspaceRoles)[number]
 export type WorkspaceUserStatus = (typeof workspaceUserStatuses)[number]

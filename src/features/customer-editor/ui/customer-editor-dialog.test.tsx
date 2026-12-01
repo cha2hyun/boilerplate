@@ -128,12 +128,16 @@ describe('customer editor input protection', () => {
     await user.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(await screen.findByRole('alertdialog')).toBeVisible()
     await user.click(screen.getByRole('button', { name: 'Keep editing' }))
-    await waitFor(() => expect(name).toHaveFocus())
+    await waitFor(() => {
+      expect(name).toHaveFocus()
+    })
     expect(name).toHaveValue('Unsaved customer')
     await user.keyboard('{Escape}')
     expect(await screen.findByRole('alertdialog')).toBeVisible()
     await user.click(screen.getByRole('button', { name: 'Discard changes' }))
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
     await user.click(screen.getByRole('button', { name: 'Open editor' }))
     expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('')
     expect(fetchMock).not.toHaveBeenCalled()
@@ -174,7 +178,9 @@ describe('customer editor input protection', () => {
     act(() => {
       finish(Response.json(customer))
     })
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
     act(() => {
       void router.navigate({ to: '/settings' })
     })

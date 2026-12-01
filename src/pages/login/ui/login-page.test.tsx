@@ -80,7 +80,9 @@ describe('public demo login', () => {
     await user.clear(email)
     await user.clear(password)
     await user.click(submit)
-    await waitFor(() => expect(email).toHaveFocus())
+    await waitFor(() => {
+      expect(email).toHaveFocus()
+    })
     expect(email).toHaveAccessibleDescription(i18n.t('demoLogin:emailRequired'))
     expect(password).toHaveAttribute('aria-invalid', 'true')
     await user.type(email, 'invalid')
@@ -93,7 +95,9 @@ describe('public demo login', () => {
     await user.clear(email)
     await user.type(email, demoCredentials.email)
     await user.keyboard('{Enter}')
-    await waitFor(() => expect(password).toHaveFocus())
+    await waitFor(() => {
+      expect(password).toHaveFocus()
+    })
     expect(password).toHaveAccessibleDescription(i18n.t('demoLogin:useDemoPassword'))
     expect(request).toHaveBeenCalledTimes(1)
     expect(signedIn).not.toHaveBeenCalled()
