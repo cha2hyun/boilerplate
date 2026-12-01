@@ -17,14 +17,6 @@ updates:
       security-dependencies:
         applies-to: security-updates
         patterns: ['*']
-    # Revisit these two compatibility constraints at every maintenance session.
-    # Reasons and removal criteria: docs/dependency-maintenance.md.
-    # Never dismiss a security alert merely because an update is excluded here.
-    ignore:
-      - dependency-name: '@types/node'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@tanstack/react-table'
-        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

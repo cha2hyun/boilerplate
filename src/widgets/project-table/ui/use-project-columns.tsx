@@ -1,5 +1,4 @@
 import { useMemo, type RefObject } from 'react'
-import type { ColumnDef } from '@tanstack/react-table'
 import {
   ArrowDown,
   ArrowUp,
@@ -24,6 +23,7 @@ import {
 } from '@/shared/ui/dropdown-menu'
 import { Progress } from '@/shared/ui/progress'
 import { HStack } from '@/shared/ui/stack'
+import type { ProjectColumn } from '../model/table-features'
 import { ProjectStatusBadge } from './project-status-badge'
 
 interface ProjectColumnsOptions {
@@ -43,7 +43,7 @@ export function useProjectColumns({
 }: ProjectColumnsOptions) {
   const { t } = useTranslation('workspace')
   const { formatNumber, formatDate } = useFormatters()
-  return useMemo<ColumnDef<Project>[]>(
+  return useMemo<ProjectColumn[]>(
     () => [
       ...(!compact
         ? [
@@ -75,7 +75,7 @@ export function useProjectColumns({
               enableSorting: false,
               enableHiding: false,
               enableGlobalFilter: false,
-            } satisfies ColumnDef<Project>,
+            } satisfies ProjectColumn,
           ]
         : []),
       {
@@ -185,7 +185,7 @@ export function useProjectColumns({
       {
         id: 'updatedAt',
         accessorFn: (project) => Date.parse(project.updatedAt),
-        sortingFn: 'basic',
+        sortFn: 'basic',
         header: ({ column }) => {
           const direction = column.getIsSorted()
           const Icon =

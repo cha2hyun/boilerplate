@@ -33,7 +33,7 @@ export const customersSchema = z
   .refine(
     (customers) => new Set(customers.map((customer) => customer.id)).size === customers.length,
     {
-      message: 'Customer IDs must be unique within a list.',
+      error: 'Customer IDs must be unique within a list.',
     },
   )
 export type SampleCustomer = z.infer<typeof customerSchema>

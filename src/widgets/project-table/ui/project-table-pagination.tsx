@@ -1,14 +1,14 @@
-import type { Table } from '@tanstack/react-table'
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
-import type { Project } from '@/entities/project'
 import { useFormatters, useTranslation } from '@/shared/lib/i18n'
 import { Button } from '@/shared/ui/button'
 import { Label } from '@/shared/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { HStack, VStack } from '@/shared/ui/stack'
 
+import type { ProjectTableModel } from '../model/table-features'
+
 interface ProjectTablePaginationProps {
-  table: Table<Project>
+  table: ProjectTableModel
   showLoading: boolean
   showError: boolean
   isLoading: boolean
@@ -25,7 +25,7 @@ export function ProjectTablePagination({
   const filteredCount = table.getFilteredRowModel().rows.length
   const selectedRows = table.getFilteredSelectedRowModel().rows
   const pageCount = Math.max(1, table.getPageCount())
-  const pageIndex = table.getState().pagination.pageIndex
+  const pageIndex = table.state.pagination.pageIndex
   return (
     <VStack
       align="stretch"
@@ -44,12 +44,9 @@ export function ProjectTablePagination({
                 })
               : filteredCount
                 ? t('table.showing', {
-                    start: formatNumber(pageIndex * table.getState().pagination.pageSize + 1),
+                    start: formatNumber(pageIndex * table.state.pagination.pageSize + 1),
                     end: formatNumber(
-                      Math.min(
-                        (pageIndex + 1) * table.getState().pagination.pageSize,
-                        filteredCount,
-                      ),
+                      Math.min((pageIndex + 1) * table.state.pagination.pageSize, filteredCount),
                     ),
                     total: formatNumber(filteredCount),
                   })
@@ -61,7 +58,7 @@ export function ProjectTablePagination({
             {t('table.rowsPerPage')}
           </Label>
           <Select
-            value={String(table.getState().pagination.pageSize)}
+            value={String(table.state.pagination.pageSize)}
             onValueChange={(value) => {
               table.setPageSize(Number(value))
             }}

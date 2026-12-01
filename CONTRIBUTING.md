@@ -1,6 +1,6 @@
 # 기여 가이드
 
-Node.js 24 LTS와 `package.json`의 `packageManager`에 고정된 pnpm을 사용합니다. `pnpm install --frozen-lockfile`로 설치한 뒤 `pnpm dev`로 실행하세요. 의존성을 의도적으로 변경할 때만 `pnpm add`/`pnpm update`를 사용하고 lockfile을 함께 제출합니다.
+Node.js 26 LTS와 `package.json`의 `packageManager`에 고정된 pnpm을 사용합니다. `pnpm install --frozen-lockfile`로 설치한 뒤 `pnpm dev`로 실행하세요. 의존성을 의도적으로 변경할 때만 `pnpm add`/`pnpm update`를 사용하고 lockfile을 함께 제출합니다.
 
 Dependabot PR·보안 알림의 시작/완료 점검, 정확한 버전 고정, 그룹 업데이트와 임시 보류는 [의존성 유지보수](docs/dependency-maintenance.md)를 따릅니다.
 

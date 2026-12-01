@@ -1,7 +1,5 @@
 import type { RefObject } from 'react'
-import type { Table } from '@tanstack/react-table'
 import { ArrowDownToLine, ListFilter, RefreshCw, Search, SlidersHorizontal, X } from 'lucide-react'
-import type { Project } from '@/entities/project'
 import { useFormatters, useTranslation } from '@/shared/lib/i18n'
 import type { SearchChange } from '@/shared/lib/search-params'
 import { Badge } from '@/shared/ui/badge'
@@ -29,8 +27,10 @@ const columnKeys = {
   updatedAt: 'table.updated',
 } as const
 
+import type { ProjectTableModel } from '../model/table-features'
+
 interface ProjectTableToolbarProps {
-  table: Table<Project>
+  table: ProjectTableModel
   compact: boolean
   projectCount: number | undefined
   search: ProjectTableSearch
