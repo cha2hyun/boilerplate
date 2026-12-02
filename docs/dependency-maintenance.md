@@ -52,7 +52,7 @@ GitHub Actions는 릴리스와 대응 관계를 확인한 전체 commit SHA에 �
 
 2026-12-01 기준 TypeScript는 6.0.3을 사용합니다. 최신 안정 버전인 `typescript-eslint@8.74.0`과 그 파서는 TypeScript `>=4.8.4 <6.1.0`을 요구합니다. 7.x를 지원하는 안정 버전이 나오면 타입 기반 ESLint 규칙, 타입 검사, 빌드를 함께 검증합니다. [패키지의 peer 계약](https://github.com/typescript-eslint/typescript-eslint/blob/v8.74.0/packages/typescript-eslint/package.json).
 
-lucide-react는 1.84.0을 사용합니다. 1.85.0은 pnpm의 기본 24시간 배포 대기 정책에 걸렸습니다. 2026-12-02 06:15 UTC 이후 새 캐시에서 frozen 설치가 통과하는지 확인하고 적용합니다.
+2026-12-02에 pnpm의 24시간 배포 대기 기간이 지나 lucide-react 1.85.0과 대기 중이던 전이 의존성 7개를 갱신했습니다. seroval은 TanStack Router 경로에서 1.8.3을 사용하며, solid-js 1.9.20은 `~1.6.11`을 요구해 1.6.12를 유지합니다.
 
 Node 런타임과 타입을 26 LTS로 올리고 프로젝트 테이블을 v9로 이전하여 기존 두 major 보류를 해제했습니다. [테이블 ADR](adr/001-tanstack-table-react-compiler.md).
 
