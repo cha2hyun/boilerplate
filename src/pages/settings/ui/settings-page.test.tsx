@@ -124,7 +124,9 @@ describe('settings unsaved input', () => {
     await user.click(screen.getByRole('tab', { name: 'Appearance' }))
     await user.click(screen.getByRole('link', { name: 'Open projects' }))
     await user.click(await screen.findByRole('button', { name: 'Keep editing' }))
-    await waitFor(() => expect(screen.getByRole('tab', { name: 'General' })).toHaveFocus())
+    await waitFor(() => {
+      expect(screen.getByRole('tab', { name: 'General' })).toHaveFocus()
+    })
     await user.keyboard('{Enter}')
     expect(screen.getByRole('textbox', { name: 'Workspace name' })).toHaveValue(
       'Orbit Studio changed',
@@ -141,7 +143,9 @@ describe('settings unsaved input', () => {
     expect(await screen.findByRole('alertdialog')).toHaveAccessibleName('Discard unsaved changes?')
     expect(router.state.location.pathname).toBe('/settings')
     await user.click(screen.getByRole('button', { name: 'Keep editing' }))
-    await waitFor(() => expect(name).toHaveFocus())
+    await waitFor(() => {
+      expect(name).toHaveFocus()
+    })
     expect(name).toHaveValue('Unsaved workspace')
     expect(usePreferences.getState().workspaceName).toBe('Orbit Studio')
 
@@ -162,7 +166,9 @@ describe('settings unsaved input', () => {
     })
     expect(await screen.findByRole('alertdialog')).toBeVisible()
     await user.keyboard('{Escape}')
-    await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument())
+    await waitFor(() => {
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    })
     expect(router.state.location.pathname).toBe('/settings')
     expect(compact).not.toBeChecked()
     await user.click(compact)

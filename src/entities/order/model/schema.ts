@@ -26,7 +26,7 @@ export const orderHistoryEntrySchema = z
     }),
   ])
   .refine((entry) => entry.from !== entry.to, {
-    message: 'History entries must record an applied change.',
+    error: 'History entries must record an applied change.',
   })
 
 const moneySchema = z.number().int().min(0).max(orderLimits.money)
@@ -85,7 +85,7 @@ export const orderSchema = orderInputSchema.extend({
 export const ordersSchema = z
   .array(orderSchema)
   .refine((orders) => new Set(orders.map((order) => order.id)).size === orders.length, {
-    message: 'Order IDs must be unique within a list.',
+    error: 'Order IDs must be unique within a list.',
   })
 export type SampleOrder = z.infer<typeof orderSchema>
 export type OrderInput = z.infer<typeof orderInputSchema>
@@ -118,7 +118,7 @@ export const orderPageSchema = z
           Math.min(result.pageSize, Math.max(0, result.total - (result.page - 1) * result.pageSize))
       )
     },
-    { message: 'Page metadata and item count must agree.' },
+    { error: 'Page metadata and item count must agree.' },
   )
 export const orderSummarySchema = z
   .object({
@@ -133,7 +133,7 @@ export const orderSummarySchema = z
   .refine(
     (summary) =>
       Object.values(summary.counts).reduce((sum, count) => sum + count, 0) === summary.total,
-    { message: 'Order status counts must sum to the total.' },
+    { error: 'Order status counts must sum to the total.' },
   )
 export type OrderListParams = z.infer<typeof orderListParamsSchema>
 export type OrderPage = z.infer<typeof orderPageSchema>

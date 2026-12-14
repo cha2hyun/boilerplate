@@ -82,18 +82,22 @@ it('keeps invalid and duplicate invitation input editable and protected until ex
   await user.type(name, 'Existing person')
   await user.type(email, 'existing@example.com')
   await user.click(create)
-  await waitFor(() =>
-    expect(email).toHaveAccessibleDescription('A user with this email already exists.'),
-  )
+  await waitFor(() => {
+    expect(email).toHaveAccessibleDescription('A user with this email already exists.')
+  })
   expect(email).toHaveFocus()
   expect(name).toHaveValue('Existing person')
   await user.keyboard('{Escape}')
   await user.click(await screen.findByRole('button', { name: 'Keep editing' }))
-  await waitFor(() => expect(name).toHaveFocus())
+  await waitFor(() => {
+    expect(name).toHaveFocus()
+  })
   expect(email).toHaveValue('existing@example.com')
   await user.click(screen.getByRole('button', { name: 'Cancel' }))
   await user.click(await screen.findByRole('button', { name: 'Discard changes' }))
-  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  await waitFor(() => {
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
   expect(fetchMock).toHaveBeenCalledTimes(1)
 })
 
@@ -134,6 +138,8 @@ it('blocks closing, navigation and duplicate submission while an invitation is i
       ),
     )
   })
-  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  await waitFor(() => {
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
   expect(fetchMock).toHaveBeenCalledTimes(1)
 })

@@ -119,7 +119,9 @@ describe('table view settings interactions', () => {
     expect(showCustomer).toBeChecked()
     expect(screen.getByRole('spinbutton', { name: 'Width of Customer' })).toHaveValue(240)
     await user.click(screen.getByRole('button', { name: 'Done' }))
-    await waitFor(() => expect(screen.getByRole('button', { name: 'View settings' })).toHaveFocus())
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'View settings' })).toHaveFocus()
+    })
   })
 
   it('keeps focus with the moved column when its move control becomes disabled', async () => {
@@ -134,7 +136,9 @@ describe('table view settings interactions', () => {
     ])
     expect(later).toBeDisabled()
     const earlier = screen.getByRole('button', { name: 'Move Customer earlier' })
-    await waitFor(() => expect(earlier).toHaveFocus())
+    await waitFor(() => {
+      expect(earlier).toHaveFocus()
+    })
 
     await user.keyboard('{Enter}')
     expect(useTableViewStore.getState().views.orders?.columnOrder).toEqual([
@@ -143,6 +147,8 @@ describe('table view settings interactions', () => {
       'total',
       'actions',
     ])
-    await waitFor(() => expect(later).toHaveFocus())
+    await waitFor(() => {
+      expect(later).toHaveFocus()
+    })
   })
 })

@@ -1,7 +1,5 @@
 import type { RefObject } from 'react'
-import type { Table } from '@tanstack/react-table'
 import { ArrowDownToLine, ListFilter, RefreshCw, Search, X } from 'lucide-react'
-import type { Project } from '@/entities/project'
 import { TableViewSettings, type TableView } from '@/features/table-view'
 import { useFormatters, useTranslation } from '@/shared/lib/i18n'
 import type { SearchChange } from '@/shared/lib/search-params'
@@ -14,8 +12,9 @@ import { HStack, VStack } from '@/shared/ui/stack'
 import { projectTableSearchSchema, type ProjectTableSearch } from '../model/search'
 import { exportProjects } from '../lib/export-projects'
 
+import type { ProjectTableModel } from '../model/table-features'
 interface ProjectTableToolbarProps {
-  table: Table<Project>
+  table: ProjectTableModel
   compact: boolean
   view?: TableView
   projectCount: number | undefined

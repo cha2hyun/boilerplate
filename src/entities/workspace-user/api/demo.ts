@@ -23,7 +23,7 @@ const persistedSchema = z
           user.role === currentDemoUser.role &&
           user.status === currentDemoUser.status,
       ),
-    { message: 'The saved demo workspace must include its original owner.' },
+    { error: 'The saved demo workspace must include its original owner.' },
   )
 type StorageAdapter = Pick<Storage, 'getItem' | 'setItem'>
 interface DemoOptions {

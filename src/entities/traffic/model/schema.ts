@@ -11,15 +11,15 @@ const trafficDaySchema = z
     bounces: z.number().int().nonnegative(),
   })
   .refine((day) => day.visitors <= day.sessions, {
-    message: 'Daily visitors cannot exceed sessions.',
+    error: 'Daily visitors cannot exceed sessions.',
     path: ['visitors'],
   })
   .refine((day) => day.sessions <= day.pageViews, {
-    message: 'Daily sessions cannot exceed page views.',
+    error: 'Daily sessions cannot exceed page views.',
     path: ['sessions'],
   })
   .refine((day) => day.bounces <= day.sessions, {
-    message: 'Daily bounces cannot exceed sessions.',
+    error: 'Daily bounces cannot exceed sessions.',
     path: ['bounces'],
   })
 
@@ -28,7 +28,7 @@ export const trafficSchema = z
     days: z
       .array(trafficDaySchema)
       .refine((days) => new Set(days.map((day) => day.date)).size === days.length, {
-        message: 'Traffic must contain at most one entry per calendar date.',
+        error: 'Traffic must contain at most one entry per calendar date.',
       })
       .transform((days) => days.toSorted((left, right) => left.date.localeCompare(right.date))),
     visitors: z.number().int().nonnegative(),
@@ -57,11 +57,11 @@ export const trafficSchema = z
     ),
   })
   .refine((traffic) => traffic.visitors <= traffic.sessions, {
-    message: 'Visitors cannot exceed sessions.',
+    error: 'Visitors cannot exceed sessions.',
     path: ['visitors'],
   })
   .refine((traffic) => traffic.sessions <= traffic.pageViews, {
-    message: 'Sessions cannot exceed page views.',
+    error: 'Sessions cannot exceed page views.',
     path: ['sessions'],
   })
 

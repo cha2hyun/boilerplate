@@ -104,12 +104,16 @@ describe('project editor input protection', () => {
     await user.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(await screen.findByRole('alertdialog')).toBeVisible()
     await user.click(screen.getByRole('button', { name: 'Keep editing' }))
-    await waitFor(() => expect(name).toHaveFocus())
+    await waitFor(() => {
+      expect(name).toHaveFocus()
+    })
     expect(name).toHaveValue('Unsaved project')
     await user.keyboard('{Escape}')
     expect(await screen.findByRole('alertdialog')).toBeVisible()
     await user.click(screen.getByRole('button', { name: 'Discard changes' }))
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
     await user.click(screen.getByRole('button', { name: 'Open editor' }))
     expect(screen.getByRole('textbox', { name: 'Project name' })).toHaveValue('')
     expect(fetchMock).not.toHaveBeenCalled()
@@ -150,7 +154,9 @@ describe('project editor input protection', () => {
     act(() => {
       finish(Response.json(project))
     })
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
     act(() => {
       void router.navigate({ to: '/settings' })
     })

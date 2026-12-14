@@ -28,7 +28,7 @@ export const projectSchema = projectInputSchema.extend({
 export const projectsSchema = z
   .array(projectSchema)
   .refine((projects) => new Set(projects.map((project) => project.id)).size === projects.length, {
-    message: 'Project IDs must be unique within a list.',
+    error: 'Project IDs must be unique within a list.',
   })
 
 export type Project = z.infer<typeof projectSchema>

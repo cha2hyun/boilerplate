@@ -1,14 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   functionalUpdate,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  useTable,
   type ColumnFiltersState,
   type SortingState,
-  type VisibilityState,
+  type ColumnVisibilityState,
 } from '@tanstack/react-table'
 import type { Project } from '@/entities/project'
 import { ProjectDeleteDialog, ProjectEditorDialog } from '@/features/project-editor'
@@ -17,6 +13,7 @@ import { useTranslation } from '@/shared/lib/i18n'
 import type { SearchChange } from '@/shared/lib/search-params'
 import { Card, CardContent } from '@/shared/ui/card'
 import { projectTableSearchSchema, type ProjectTableSearch } from '../model/search'
+import { projectTableFeatures } from '../model/table-features'
 import { ProjectDetailsSheet } from './project-details-sheet'
 import { useProjectColumns } from './use-project-columns'
 import { ProjectTableToolbar } from './project-table-toolbar'
@@ -75,7 +72,18 @@ export function ProjectTable({
     [t],
   )
   const view = useTableView('projects', viewColumns)
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+  const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({})
+  const visibleColumns = useMemo(
+    () => (compact ? { ...columnVisibility, updatedAt: false } : view.state.columnVisibility),
+    [compact, columnVisibility, view.state.columnVisibility],
+  )
+  const columnPinning = useMemo(
+    () => ({
+      start: view.state.columnPinning.left,
+      end: view.state.columnPinning.right,
+    }),
+    [view.state.columnPinning.left, view.state.columnPinning.right],
+  )
   const [rowSelection, setRowSelection] = useState({})
   const [editSession, setEditSession] = useState<{ project: Project; detail: string } | null>(null)
   // An approved history change also dismisses the editor belonging to the previous detail.
@@ -118,15 +126,21 @@ export function ProjectTable({
     onDelete: setDeletingProject,
   })
 
-  // eslint-disable-next-line react-hooks/incompatible-library -- Table v8 owns its state and React Compiler is not enabled.
-  const table = useReactTable({
+  const table = useTable({
+    features: projectTableFeatures,
     data: projects,
     columns,
     state: {
       sorting,
       pagination,
       columnFilters,
-      ...(compact ? { columnVisibility: { ...columnVisibility, updatedAt: false } } : view.state),
+      columnVisibility: visibleColumns,
+      ...(compact
+        ? {}
+        : {
+            columnOrder: view.state.columnOrder,
+            columnPinning,
+          }),
       rowSelection,
       globalFilter: search.q,
     },
@@ -170,10 +184,6 @@ export function ProjectTable({
         .join(' ')
         .toLowerCase()
         .includes(value.trim().toLowerCase()),
-    getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     // URL pagination must survive the first response and browser history navigation.
     autoResetPageIndex: false,
   })
