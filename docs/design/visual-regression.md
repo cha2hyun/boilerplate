@@ -33,3 +33,5 @@
 2026-11-05 Orders 태블릿 기준은 `2ba2bb6`의 [Linux CI actual](https://github.com/cha2hyun/boilerplate/actions/runs/42036048774)에서 expected/actual/diff를 검토해 갱신했다. 핵심 7열, 오른쪽 고정 작업, 페이지 크기 선택과 결과 수, 이니셜 대비 변경을 승인했으며 필터·탭·행 높이는 유지한다. 허용 픽셀 수는 변경하지 않았다.
 
 2026-11-06에는 `b8fe73e`의 [Linux CI actual과 diff](https://github.com/cha2hyun/boilerplate/actions/runs/42138337131/job/127633210139)를 기존 기준과 비교했다. 태블릿 주문 표에서는 검색·정렬·페이지 컨트롤의 외곽선(1,360픽셀), 데스크톱 프로젝트 오류 폼에서는 설명·상태·취소 컨트롤 외곽선(2,152픽셀)이 달라졌다. 문구·행·오류 위치와 크기는 그대로이며 두 번의 캡처 결과가 일치했다. 컨트롤을 배경과 구분하는 의도대로 두 actual만 반영했고, 다른 기준과 허용 픽셀 수는 유지했다.
+
+2026-12-14에는 `@playwright/test` 1.66.0(`v1.66.0-noble` Chromium)·`lucide-react` 1.89.0 갱신에 대해 `5c5bb5d`의 [Linux CI actual과 diff](https://github.com/cha2hyun/boilerplate/actions/runs/49223691138/job/151431875228)를 기존 기준과 비교했다. 데스크톱 KPI 카드(445픽셀), 태블릿 주문 표(859픽셀), 모바일 KPI 카드(204픽셀)의 차이는 모두 새 Chromium의 서브픽셀 글꼴 렌더링과 `lucide-react` 1.89.0의 포인터 아이콘 경로 변경뿐이며 배치·크기·색상·문구는 동일하고 재시도 캡처도 일치했다. 세 actual만 반영하고 데스크톱 프로젝트 오류 폼 기준과 허용 픽셀 수는 유지했다.
