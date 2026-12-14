@@ -34,4 +34,8 @@
 
 2026-11-06에는 `b8fe73e`의 [Linux CI actual과 diff](https://github.com/cha2hyun/boilerplate/actions/runs/42138337131/job/127633210139)를 기존 기준과 비교했다. 태블릿 주문 표에서는 검색·정렬·페이지 컨트롤의 외곽선(1,360픽셀), 데스크톱 프로젝트 오류 폼에서는 설명·상태·취소 컨트롤 외곽선(2,152픽셀)이 달라졌다. 문구·행·오류 위치와 크기는 그대로이며 두 번의 캡처 결과가 일치했다. 컨트롤을 배경과 구분하는 의도대로 두 actual만 반영했고, 다른 기준과 허용 픽셀 수는 유지했다.
 
+2026-11-07 표 보기 설정 작업에서는 production 번들과 CI의 동일한 digest 고정 Playwright Noble `linux/amd64` 이미지로 주문 태블릿 표본 하나의 차이를 재현했다. expected/actual/diff를 직접 확인해 **보기 설정 버튼·헤더 이동/크기 핸들·작업 열 64px**에 따른 변화만 기준에 반영했다. 기존 필터·탭·행 간격·바깥 크기·페이지 이동은 유지했다. 허용 픽셀 수와 다른 기준 이미지는 바꾸지 않았고, 같은 Linux 환경에서 해당 비교 1개가 통과했다. 이 로컬 Linux 비교는 Actions 결과를 대신하지 않으며, CI 상태 조회는 요청받지 않았다.
+
 2026-12-14에는 `@playwright/test` 1.66.0(`v1.66.0-noble` Chromium)·`lucide-react` 1.89.0 갱신에 대해 `5c5bb5d`의 [Linux CI actual과 diff](https://github.com/cha2hyun/boilerplate/actions/runs/49223691138/job/151431875228)를 기존 기준과 비교했다. 데스크톱 KPI 카드(445픽셀), 태블릿 주문 표(859픽셀), 모바일 KPI 카드(204픽셀)의 차이는 모두 새 Chromium의 서브픽셀 글꼴 렌더링과 `lucide-react` 1.89.0의 포인터 아이콘 경로 변경뿐이며 배치·크기·색상·문구는 동일하고 재시도 캡처도 일치했다. 세 actual만 반영하고 데스크톱 프로젝트 오류 폼 기준과 허용 픽셀 수는 유지했다.
+
+같은 날 표 보기 설정 PR(`c90895c`)에서도 [Linux CI actual과 diff](https://github.com/cha2hyun/boilerplate/actions/runs/49226418873/job/151440597547)를 확인했다. 태블릿 주문 표(871픽셀)의 차이는 `v1.66.0-noble` Chromium의 서브픽셀 글꼴 렌더링뿐이며 보기 설정 버튼·헤더 핸들·작업 열 64px·필터·행 배치는 동일하고 재시도 캡처도 일치했다. 태블릿 주문 표 actual만 반영하고 허용 픽셀 수와 다른 기준은 유지했다.

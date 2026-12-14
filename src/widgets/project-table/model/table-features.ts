@@ -1,5 +1,7 @@
 import {
   columnFilteringFeature,
+  columnOrderingFeature,
+  columnPinningFeature,
   columnVisibilityFeature,
   createFilteredRowModel,
   createPaginatedRowModel,
@@ -20,6 +22,8 @@ import type { Project } from '@/entities/project'
 
 export const projectTableFeatures = tableFeatures({
   columnFilteringFeature,
+  columnOrderingFeature,
+  columnPinningFeature,
   columnVisibilityFeature,
   globalFilteringFeature,
   rowPaginationFeature,
