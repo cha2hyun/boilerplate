@@ -13,12 +13,28 @@ export interface TableViewColumn {
   pin?: TablePin
 }
 
+const isPlainRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' &&
+  value !== null &&
+  !Array.isArray(value) &&
+  (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)
+
 const columnIds = z.array(z.string().min(1).max(80)).max(32)
 export const tableViewStateSchema = z.object({
   density: z.enum(['compact', 'default', 'comfortable']),
   columnOrder: columnIds,
-  columnSizing: z.record(z.string(), z.number().int().min(48).max(960)),
-  columnVisibility: z.record(z.string(), z.boolean()),
+  columnSizing: z.custom<Record<string, number>>(
+    (value) =>
+      isPlainRecord(value) &&
+      Object.values(value).every(
+        (width) =>
+          typeof width === 'number' && Number.isInteger(width) && width >= 48 && width <= 960,
+      ),
+  ),
+  columnVisibility: z.custom<Record<string, boolean>>(
+    (value) =>
+      isPlainRecord(value) && Object.values(value).every((visible) => typeof visible === 'boolean'),
+  ),
   columnPinning: z.object({ left: columnIds, right: columnIds }),
 })
 export type TableViewState = z.infer<typeof tableViewStateSchema>
