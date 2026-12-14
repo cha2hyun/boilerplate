@@ -95,7 +95,7 @@ Playwright는 worker 2개, CI에서만 실패당 재시도 1회를 사용합니�
 
 CI workflow는 모든 PR의 opened/synchronize/reopened와 main push에서 시작합니다. `changes`가 문서 전용으로 확인하면 quality/browser를 생략하고 최종 `CI Gate`를 실행합니다. 코드·설정·알 수 없는 경로의 변경에는 전체 검사를 실행합니다. feature branch push만으로 중복 실행하지 않으며 같은 이벤트·ref·수동 범주의 새 실행이 시작되면 진행 중인 이전 실행을 취소합니다. main의 수동 실행과 push 검사는 독립적으로 진행됩니다. 분류·실패 처리·보호 설정은 [CI Gate](ci-gate.md)가 소유합니다.
 
-PR 제목은 별도 `PR Title` workflow가 opened/edited/synchronize/reopened에서 검사합니다. 제목을 고치면 그 검사만 갱신되며 전체 단위/E2E가 다시 실행되지 않습니다. 이 경량 job은 checkout, 의존성 설치, 빌드 없이 PR 메타데이터만 읽습니다. 타입/subject는 pinned semantic-PR action, 100자 제한/앞뒤 공백은 작은 Node 검사로 검증합니다. 허용 타입은 `commitlint.config.cjs`와 일치시킵니다. fork PR도 다루기 위해 읽기 전용 `pull_request_target`을 사용하며 PR 소스를 checkout하거나 실행하지 않습니다. 해당 workflow는 기본 브랜치에 먼저 존재해야 동작합니다.
+PR 제목은 별도 `PR Title` workflow가 opened/edited/synchronize/reopened에서 검사합니다. 제목을 고치면 그 검사만 갱신되며 전체 단위/E2E가 다시 실행되지 않습니다. 이 경량 job은 checkout, 의존성 설치, 빌드 없이 PR 메타데이터만 읽습니다. 타입/subject는 pinned semantic-PR action, 100자 제한/앞뒤 공백은 작은 Node 검사로 검증합니다. 허용 타입은 `commitlint.config.cjs`와 일치시킵니다. 읽기 전용 `pull_request` 이벤트를 사용하며 PR 소스를 checkout하거나 실행하지 않습니다.
 
 수동 `workflow_dispatch`에서는 `all`, `core`, `samples`를 선택합니다. 품질/단위/build는 항상 실행하고 선택한 브라우저 범주만 뒤따릅니다. 최종 이름은 `Manual CI result`이며 PR의 필수 `CI Gate`와 구분합니다.
 
