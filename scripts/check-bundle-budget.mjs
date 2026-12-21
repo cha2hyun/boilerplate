@@ -3,9 +3,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 
-// main 539d38b: 808,877 raw / 255,590 gzip bytes. About 10% explicit growth room.
+// main 539d38b: 808,877 raw / 255,590 gzip bytes (initial limit 890,000 / 282,000).
+// main 6de688a was 876,808 / 281,665; radix-ui 1.9.1 (dismissable-layer) + Dec 22 updates
+// measured 882,587 / 283,066 (+5,779 raw / +1,401 gzip). Raised with ~3% headroom.
 // See docs/testing.md; changes to these limits need a measured reason in the PR.
-export const initialJavaScriptBudget = { bytes: 890_000, gzipBytes: 282_000 }
+export const initialJavaScriptBudget = { bytes: 910_000, gzipBytes: 292_000 }
 
 export async function measureInitialJavaScript(dist) {
   const manifest = JSON.parse(await readFile(path.join(dist, '.vite/manifest.json'), 'utf8'))

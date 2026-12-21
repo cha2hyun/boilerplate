@@ -115,7 +115,7 @@ Sidebar 공간 전환은 `workspace.spec.ts`의 desktop/tablet 회귀가 실제 
 
 `quality`의 한 번뿐인 빌드 직후 `pnpm check:bundle-budget`이 Vite manifest의 `index.html` 진입과 재귀적인 정적 `imports`를 읽습니다. 파일을 한 번씩만 합산하고 파일별 gzip(level 6) 합과 원본 bytes를 모두 로그에 기록합니다. manifest/청크 누락이나 어느 한도라도 초과하면 CI가 실패합니다. 동적 route·데모 MSW·CSS·폰트는 이 정적 그래프 밖입니다. 이 값은 전체 페이지 다운로드, 실제 CDN 전송량, 실행시간이 아닙니다.
 
-기준은 `539d38b`의 [main quality production artifact](https://github.com/cha2hyun/boilerplate/actions/runs/42061487415)입니다. 당시 artifact의 entry와 정적 import를 따라간 7개 JS 합은 원본 **808,877 bytes**, 파일별 gzip 합 **255,590 bytes**였습니다. 규모가 작은 기능 변경 여유 약 10%를 두어 상한을 **890,000 / 282,000 bytes**로 정했습니다. 순환·중복·누락·동적 import 제외·독립적인 두 상한은 `scripts/check-bundle-budget.test.mjs`가 검증합니다. 예산 변경은 PR에 이전/새 측정, 늘어난 파일과 변경 이유를 남깁니다. Lighthouse 단일 점수로 대체하지 않습니다.
+기준은 `539d38b`의 [main quality production artifact](https://github.com/cha2hyun/boilerplate/actions/runs/42061487415)입니다. 당시 artifact의 entry와 정적 import를 따라간 7개 JS 합은 원본 **808,877 bytes**, 파일별 gzip 합 **255,590 bytes**였으며 약 10% 여유로 **890,000 / 282,000 bytes** 상한을 두었습니다. 이후 기능 추가를 거쳐 `6de688a`에서 **876,808 / 281,665 bytes**까지 도달했고, 2026-12-22 의존성 갱신(`radix-ui` 1.9.1의 `@radix-ui/react-dismissable-layer` 포함 `dist` 청크 +6,909/+2,029 gzip bytes, `card` 청크 +1,406/+388 gzip bytes 등)에서 **882,587 / 283,066 bytes**가 측정되어 약 3% 여유를 둔 **910,000 / 292,000 bytes**로 조정했습니다. 순환·중복·누락·동적 import 제외·독립적인 두 상한은 `scripts/check-bundle-budget.test.mjs`가 검증합니다. 예산 변경은 PR에 이전/새 측정, 늘어난 파일과 변경 이유를 남깁니다. Lighthouse 단일 점수로 대체하지 않습니다.
 
 ## 선택 실행: Lighthouse
 
