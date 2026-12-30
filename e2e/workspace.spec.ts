@@ -824,6 +824,16 @@ test('keeps support-page actions, tabs, and example text within narrow content a
       await expect(page.locator('#main-content h1')).toBeVisible()
       await page.addStyleTag({ content: `:root { font-size: ${fontSize}; }` })
       await page.evaluate(() => document.fonts.ready)
+      // Tab must scroll to the final control size, not a frame partway through text scaling.
+      await page.waitForFunction(
+        () =>
+          !document
+            .getAnimations()
+            .some(
+              (animation) =>
+                animation instanceof CSSTransition && animation.transitionProperty === 'font-size',
+            ),
+      )
     }
     const expectCardContentsInside = async () => {
       const overflow = await page

@@ -144,12 +144,20 @@ test('restores a protected account in this tab and requires sign-in after logout
   const widths =
     testInfo.project.name === 'desktop' ? [640, 767, 768, viewport.width] : [viewport.width]
   const emailLabel = profile.getByText('Email', { exact: true })
-  const emailValue = profile.getByText('admin@example.com', { exact: true })
+  const emailValue = emailLabel.locator('+ dd')
   for (const width of widths) {
     await page.setViewportSize({ width, height: viewport.height })
-    const label = await emailLabel.boundingBox()
-    const value = await emailValue.boundingBox()
-    if (!label || !value) throw new Error(`Expected visible account email at ${width}px.`)
+    await expect(emailLabel).toBeVisible()
+    await expect(emailValue).toBeVisible()
+    await expect(emailValue).toHaveText('admin@example.com')
+    // The sidebar can move the entire profile between two reads at the 768px breakpoint.
+    const [label, value] = await emailLabel.or(emailValue).evaluateAll((fields) =>
+      fields.map((field) => {
+        const { x, y, width, height } = field.getBoundingClientRect()
+        return { x, y, width, height }
+      }),
+    )
+    if (!label || !value) throw new Error(`Expected both account email fields at ${width}px.`)
     if (width < 768) {
       expect(value.x).toBeCloseTo(label.x, 1)
       expect(value.y).toBeGreaterThanOrEqual(label.y + label.height)
