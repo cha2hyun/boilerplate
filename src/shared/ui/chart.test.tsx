@@ -22,3 +22,22 @@ it('passes the full tooltip payload to a custom formatter', () => {
   expect(screen.getByText('Formatted revenue')).toBeInTheDocument()
   expect(formatter).toHaveBeenCalledWith(100, 'revenue', payload[0], 0, payload)
 })
+
+it('resolves chart item config label from nested payload string keys', () => {
+  const payload = [
+    {
+      graphicalItemId: 'series-1',
+      name: 'category',
+      dataKey: 'category',
+      value: 42,
+      payload: { category: 'enterprise', fill: 'var(--chart-1)' },
+    },
+  ]
+  render(
+    <ChartContainer config={{ enterprise: { label: 'Enterprise Plan', color: 'var(--chart-1)' } }}>
+      <ChartTooltipContent active payload={payload} />
+    </ChartContainer>,
+  )
+
+  expect(screen.getAllByText('Enterprise Plan')).toHaveLength(2)
+})

@@ -119,7 +119,7 @@ Sidebar 공간 전환은 `workspace.spec.ts`의 desktop/tablet 회귀가 실제 
 
 ## 선택 실행: Lighthouse
 
-`Lighthouse` workflow는 수동 `workflow_dispatch`로만 실행합니다. `page`는 `overview`(`/`) 또는 `projects`(`/projects`), `device`는 `mobile` 또는 `desktop`을 선택합니다. 표준 Ubuntu runner의 Chrome에서 Lighthouse `13.6.0`을 사용하며, job 하나가 production build를 한 번 만든 뒤 선택한 페이지/기기 조합을 한 번 검사합니다. PR/push 자동 실행, 전체 단위/E2E, dev 서버 중복 검사는 추가하지 않습니다.
+`Lighthouse` workflow는 수동 `workflow_dispatch`로만 실행합니다. `page`는 `overview`(`/`) 또는 `projects`(`/projects`), `device`는 `mobile` 또는 `desktop`을 선택합니다. 표준 Ubuntu runner의 Chrome에서 Lighthouse `13.9.1`을 사용하며, job 하나가 production build를 한 번 만든 뒤 선택한 페이지/기기 조합을 한 번 검사합니다. PR/push 자동 실행, 전체 단위/E2E, dev 서버 중복 검사는 추가하지 않습니다.
 
 성능·접근성·권장사항·SEO의 HTML/JSON 보고서, 원본 trace·DevTools network 로그(`--save-assets`), 환경·지표 요약 `<page>-<device>.summary.json`, preview 로그를 `test-results/lighthouse/`에 생성하고 `lighthouse-<page>-<device>` artifact로 성공/실패 시 생성된 파일을 최대 3일 보관합니다. 요약에는 source SHA, runner image/OS/CPU, 정확한 Chrome 버전, benchmark index, 화면·throttling 설정, 0~1 범위의 category score와 run warning을 기록합니다. 점수 임계값은 강제하지 않지만 CLI 오류나 보고서 생성 실패는 job 실패로 처리합니다.
 
