@@ -94,7 +94,7 @@ jobs:
             exit 1
           fi
 
-          pnpm dlx lighthouse@13.6.0 "$audit_url" \
+          pnpm dlx lighthouse@13.9.1 "$audit_url" \
             "${device_flags[@]}" \
             --chrome-flags='--headless' \
             --only-categories=performance,accessibility,best-practices,seo \
