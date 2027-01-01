@@ -39,3 +39,5 @@
 2026-12-14에는 `@playwright/test` 1.66.0(`v1.66.0-noble` Chromium)·`lucide-react` 1.89.0 갱신에 대해 `5c5bb5d`의 [Linux CI actual과 diff](https://github.com/cha2hyun/boilerplate/actions/runs/49223691138/job/151431875228)를 기존 기준과 비교했다. 데스크톱 KPI 카드(445픽셀), 태블릿 주문 표(859픽셀), 모바일 KPI 카드(204픽셀)의 차이는 모두 새 Chromium의 서브픽셀 글꼴 렌더링과 `lucide-react` 1.89.0의 포인터 아이콘 경로 변경뿐이며 배치·크기·색상·문구는 동일하고 재시도 캡처도 일치했다. 세 actual만 반영하고 데스크톱 프로젝트 오류 폼 기준과 허용 픽셀 수는 유지했다.
 
 같은 날 표 보기 설정 PR(`c90895c`)에서도 [Linux CI actual과 diff](https://github.com/cha2hyun/boilerplate/actions/runs/49226418873/job/151440597547)를 확인했다. 태블릿 주문 표(871픽셀)의 차이는 `v1.66.0-noble` Chromium의 서브픽셀 글꼴 렌더링뿐이며 보기 설정 버튼·헤더 핸들·작업 열 64px·필터·행 배치는 동일하고 재시도 캡처도 일치했다. 태블릿 주문 표 actual만 반영하고 허용 픽셀 수와 다른 기준은 유지했다.
+
+2027-01-01에는 `lucide-react` 1.97.0 갱신에 대해 `993e36a`의 [Linux CI actual과 diff](https://github.com/cha2hyun/boilerplate/actions/runs/53074571872/job/164350526812)를 기존 기준과 비교했다. 데스크톱 KPI 카드(73픽셀)와 모바일 KPI 카드(75픽셀)의 차이는 모두 `lucide-react` 1.97.0(`lucide-icons/lucide#3732`)의 `Users` 아이콘 SVG 경로 변경뿐이며 배치·크기·색상·문구와 나머지 아이콘은 동일하고 재시도 캡처도 바이트 단위로 일치했다. 두 actual만 반영하고 태블릿 주문 표·데스크톱 프로젝트 오류 폼 기준과 허용 픽셀 수는 유지했다.
