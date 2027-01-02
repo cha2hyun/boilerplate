@@ -50,7 +50,9 @@ GitHub Actions는 릴리스와 대응 관계를 확인한 전체 commit SHA에 �
 
 ## 임시 보류 기록
 
-2027-01-01 기준 TypeScript는 6.0.3을 사용합니다. 적용 중인 `typescript-eslint@8.79.0`은 TypeScript `>=4.8.4 <6.1.0`을 요구하므로 TypeScript 7.x는 계속 보류합니다. 7.x를 지원하는 안정 버전이 나오면 타입 기반 ESLint 규칙, 타입 검사, 빌드를 함께 검증합니다. [패키지의 peer 계약](https://github.com/typescript-eslint/typescript-eslint/blob/v8.79.0/packages/typescript-eslint/package.json).
+2027-01-02 기준 TypeScript는 6.0.3을 사용합니다. 적용 중인 `typescript-eslint@8.79.0`은 TypeScript `>=4.8.4 <6.1.0`을 요구하므로 TypeScript 7.x는 계속 보류합니다. 7.x를 지원하는 안정 버전이 나오면 타입 기반 ESLint 규칙, 타입 검사, 빌드를 함께 검증합니다. [패키지의 peer 계약](https://github.com/typescript-eslint/typescript-eslint/blob/v8.79.0/packages/typescript-eslint/package.json).
+
+2027-01-02(16:27 KST 기준) 24시간 배포 대기 기간이 해제된 보안·일반 업데이트로 `seroval@1.9.13`(`GHSA-92vp-wvf4-2vcc`, `GHSA-3hrr-qh9p-7pq9`, `solid-js`용 `1.6.12` 유지), `minimatch@11.0.33`(`GHSA-58cg-cf7x-xrp8`), `@isaacs/nonrecursive-glob-match@1.1.15`, `lucide-react@1.98.0`, `eslint-config-prettier@10.3.0` 및 24시간 경과 전이 의존성 7개(`@tanstack/solid-virtual@3.14.7`, `@tanstack/virtual-core@3.22.5`, `electron-to-chromium@1.5.518`, `ignore@7.0.19`, `lru-cache@11.6.9`, `node-releases@2.0.72`, `systeminformation@5.33.47`)를 반영했습니다. 같은 시점 기준 배포 후 24시간이 지나지 않은 `seroval@1.9.14`, `react-i18next@18.0.6`, `shadcn@4.24.2`는 제외했으며 대기 기간이 지난 뒤 다음 유지보수에서 갱신합니다. `hono@4.13.28`(4.x 유지)과 `@playwright/test@1.66.1`(CI 브라우저 이미지 digest 정합성)도 유지합니다.
 
 2027-01-01(11:00 KST 기준) 통합 보안·의존성 갱신에서 24시간 배포 대기 기간을 통과한 `minimatch@11.0.31`, `@isaacs/nonrecursive-glob-match@1.1.14`(Dependabot 알림 `#4` 해소), `hono@4.13.28`(4.x 유지), `seroval@1.9.12`, `seroval-plugins@1.9.4`(`solid-js`용 `1.6.12` 유지), `pnpm@12.31.0`, `@tanstack/react-query`/`@tanstack/eslint-plugin-query`/`@tanstack/react-query-devtools@5.109.0`, `radix-ui@1.10.1`, `typescript-eslint@8.79.0`, `lucide-react@1.97.0`, `amannn/action-semantic-pull-request@v6.1.5`, `lighthouse@13.9.1` 및 호환되는 전이 의존성을 반영했습니다. 같은 시점 기준 배포 후 24시간이 지나지 않은 `lucide-react@1.98.0`, `eslint-config-prettier@10.3.0`, `seroval@1.9.13`, `@isaacs/nonrecursive-glob-match@1.1.15`, `minimatch@11.0.33`은 제외했으며 대기 기간이 지난 뒤 다음 유지보수에서 갱신합니다.
 
